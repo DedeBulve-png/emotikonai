@@ -1,168 +1,171 @@
 # TAVO KORTOS: viena korta eilutėje. Eilutės, prasidedančios #, ignoruojamos.
 # Ištrink šiuos pavyzdžius ir įklijuok savo korteles – gali jų turėti kiek nori.
-1. Katė be like
-2. Kai sakai ""aš žinau, ką darau"
-3. Final boss enters the room
-4. Kaip atrodo žmogus, kurio mama nėštumo metu gėrė formosą.
-5. Kai per pirmą darbo pokalbį bandai apsimesti, kad esi blaivas.
-6. "Viskas buvo apskaičiuota, bet aš nemoku skaičiuot"
-7. Kai netyčia įpisi ""like"" messenger'yje
-8. Aš insulto metu
-9. Kai girtam atsirakina čakros ir pradedi geriau šnekėt rusiškai nei angliškai
-10. Kai trečią kartą klausi ką, bet vis tiek neišgirdai ir jau nefainai vėl klaust
-11. Kai antra pusė sako: ""galiu paklaust kai ko?""
-12. Kai esi žydų kapinėse
-13. Kai pistelni kojos mažylį į lovos kampą
-14. Kai dabar nėra geriausi tavo vakarai
-15. Tavo paralyžiaus demonas
-16. Kai ateini į situaciją su 0 kompetencijos, bet 100% pasitikėjimo savimi
-17. Kai draugas atsiunčia DI kurtą meme'ą
-18. Kai kažkas sako ""kolidorius"", o ne ""koridorius""
-19. Kaip tėvai tau skiepyja ""gerasias"" tavo savybes
-20. Kai pamatai babajų
-21. Kai pamatai Putiną
-22. Kai bandau pagerint situaciją
-23. Negrai be like
-24. Marozai kaio bando pagrasinti, kad atkirs veipą
-25. Grybauskaitė susitikus Nausėdą
-26. Mano pasitikėjimas savimi po vieno komplimento
-27. Kai per šeimos susitikimą paklausia, kada turėsi vaikų
-28. Kai paklausia kas paperdė
-29. Gyvas įrodymas, kad kontracepcija turėtų būti nemokama
-30. Kai netyčia pasakai ""myliu tave"" kasininkei, kuri pasakė ""geros dienos""
-31. Kai netyčia palaikai akių kontaktą su žmogumi per pisuarą
-32. Kai netyčia palaikini žmogaus nuotrauką iš 2014 metų
-33. Kai mokytoja grasina, kad įpis 2
-34. Kai ateini į darbą 8:02 ir vadovas jau pisa protą
-35. Kai tavo dėdė pradeda aiškinti apie geopolitiką po ketvirto alaus
-36. Kai prapisa žalgiris
-37. Kai nerandi darbo pusę metų
-38. Kai ne į tą skylę
-39. Kai su savo kūrybinių industrijų diplomu įsidarbini zaros kasininke
-40. Kai nusiperki sumuštinį su šlapenke iš habits'ų už 12Eur
-41. Kai reik į darbą 6 ryto, bet jau antra nakties ir draugelis neša degančia sambuką
-42. Antrokai kai klasėj pasako ""take vanduo""
-43. Ką matai kai eini pro Kauną
-44. Kai siūlo žiauriai reikalingo draudimo
-45. Tėvas kai tau reik laikyt prožektorių kol jis taiso mašina
-46. Musulmonas kai pamato baikerį prie mečetės
-47. Kunigas kai pamato maza berniuka
-48. Aš kai užpuls rusai
-49. Kai nueini į sporto salę 2 kartus
-50. Kai prie burgerio pasiemi coca-cola zero
-51. Kai pamatai savo crush su kita (-u)
-52. Ką aš 12-os metų įsivaizduoju prieš miegą
-53. Močiutė, kai neužleidi jai vietos autobuse
-54. Pasaulis, kai Trumpas vėl kažką nusišneka
-55. Pimpalas, kai jau trečia savaitė neliestas
-56. Mergina, kai galvojo, kad seksas pajūry bus žiauriai sexy, bet dabar tiesiog pilna mižė smėlio
-57. Kai pats turi išmokt, nes mokytojas niekam tikęs
-58. Dirkstys, kai jo paklausia kaip jam su ta ranka
-59. Kai stengiuos būt pozityvus kai viskas eina šiknon
-60. 2020 metais kai kažkas triskart nusikosėja
-61. Kai klausausi ką pasakoja draugas, kurio visi šaltiniai yra IG reels
-62. Aš kai žiuriu valandos ilgio dokumentiką apie vilkolakius kai reiktų mokytis egzui, kurio vertė 80% galutinio pažymio
-63. 15metis brokolinis, kai važiuoja su kibiriuku
-64. Kai dirbi su Word'u ir pajudinus lentelė viskas susipisa
-65. Kai sustabdo policija ir klausia ""ar žinot ant kiek važiavot?""
-66. Kai prišiki į kelnes, bet už tai vis tiek kalti tie imigrantai
-67. Kai 40 metų diedas pamato 18-ines Taboo
-68. Kai įeini į tėvų kambarį, bet jie imtyniauja po kaldra
-69. Kai išsiaiškini, kad WWE yra fake
-70. Kai močiutė kiša tau šaltienos
-71. Podcastai be like
-72. Kai kaimynas pradeda pjaut žolę 6 ryto šeštadienį
-73. Padavėjas, kai sushi valgai su šakute, o ne pagaliukais
-74. Kai draugas paklausia, kodėl ant tavo liniuotės pažymėta ties 6cm"
-75. Kai ateini pas kažką į namus ir ten pakabinta ""live, laugh, love"" ženklas
-76. Kai supranti, kad tavo peak'as buvo 6-oj klasėj
-77. Kai skaičiuotuve parašai 80085
-78. Mama, kai pamiršai ištraukt višta iš kameros
-79. Kai bandai rašyt savo CV, bet negali sugalvot nei vieno savo privalumo
-80. Kai vadovas vadina komandą - ""šeima""
-81. Kai jau atėjo tavo eilė prie kasos, bet mama dar negrįžo su svogūnais
-82. Kai jau Balandžio antra bet ji vis dar nėščia
-83. Kai jau esi beveik užmigęs, bet pradedi krist
-84. Kai tavo kelionė į Niagros krioklius sugadinta, nes kažkas juos vadina Viagros kriokliais
-85. Kai esi trečias ratas, ir ta pora pradeda pyktis",,1,type-dD0kougL
-86. Kai pedalistas su savo šikninėm tympom stabdo visą eismą, nes ""cycling is life""
-87. Kai Ievutė padarė viską ką galėjo
-88. Kai gyvenimas Dubajuj ne toks šokoladinis
-89. Kai tave atleidžia iš darbo, bet vis tiek kaltas Lanscbergių klanas
-90. Kai per kalėdas močiutė sako: ""visai nieko nevalgot, neskanu?""
-91. Kai vidurį trečiadienio ima kablys
-92. Kai per kalėdas tau anūkėlis išverda mačos aguonpienio
-93. Kai tu nenusigeri, bet nusinolseptynini
-94. Drukteinis, kai Paluckas visgi atsistatydino ir dabar teks ėst šlipsą
-95. Kai didžiausia savidestrukcinė spiralė esi pats sau
-96. Kai VTF parašo ""EIKIT JŪS VISI NAHUJ""
-97. Benas Lastauskas, kai žiauriai užstumia žmonių, kurie sportuoja
-98. Migrantai, kai teisme svarsto dėl deportacijos
-99. Tas kolega, kur su iqosu rankoj paaiškina visiems darbe kas ir kodėl UTMA įvyko, nes viską žino
-100. Kai žiauriai jau pavargai penkta diena iš eilės sėdėt ant patogios ofisinės kėdės ir žiūrėt į monitorių
-101. Padelistai, kai jau trečia diena nepasipisę į subinę
-102. Kai senelis aiškina, kad prie ruso LGBT nebuvo
-03. Kai tu ne storas, tavo kaulai stambūs
-104. Kai ""kiss cam"" atsisuka į tave, bet sėdi prie sesės
-105. Kai išduodi antrą pusę, bet negali savęs valdyt, nes tu gi ožiaragis
-106. Kai paprašai ChatGPT sporto programos ir mitybos, nes db pz kai sportuosi
-107. Kai paklausi ChatGPT ar tau reik nusižudyt ir jis atsako ""Tai puiki idėja!"" ir duoda argumentų kodėl"
-108. Kai bandai kažką užvartyt ant bazaro, bet sumikčioji
-109. Kai tavo vadovas neišleidžia tavęs iš darbo, švęsti Adamkaus 100 metų gimtadienio
-110. Kai Lietuvos didžiausias pijokas sako, kad su Ilgausku NBA žaidė
-111. Kai tavo šuo pamato tavę nuogą pirmą kartą
-112. Autobuso vairuotojas, kai prieš nosį uždaro duris
-113. Kai tėvas sako ""aš tavo amžiaus jau šeimą turėjau"", bet jau dabar nebeturi
-114. Kai ofisinė avis pisa prota, kad gert nesveika, bet šniurą įpist nieko tokio, nes kombucha išskaido toksinus
-115. Brokoliniai, kai įpisa veipą, kuriame galima IG scrollint
-116. Kai antrokas jau vaikšto su naujausių Iphone
-117. Kai bandai būt nonchalant, bet viduj siaip blk chalant
-118. Kai šuo pradeda agresyviai dulkint tavo koją
-119. Kai uuhhh.... Taprasmeee... Tu nežinai Jessicos Shy...
-120. Kai 7 ryto girtas prasilenki su vaikais, kurie eina į mokyklą
-121. Kai nusičiaudi ir senelis pasiūlo susiglamžiusią nušniurkštą nosinę
-122. Kai pasigooglini kodėl tau skaudą galvą, bet atsakymas - vėžys
-123. Kai Jeffrey Bezos sako, kad pinigai neatneša laimės
-124. Kai Gruodžio 31d. pasakai ""iki kitų metų""
-125. Kai vaikas išvadina tave simp'u, nes nupirkai savo žmonai gėlių
-126. Kai tau virš 18 metų, bet dar naudojies Snapchat'u
-127. Kai atsisėdai ant bybio, bet neskanus tortas
-128. Kai atėjai į darbą girtas, bet nebuvo kitos išeities"
-129. Kai bandai atsiprašyt savo mergos, kad privertei ją permiegot su padelio treneriu
-130. Kai mokytoja paprašo parodyt namų darbus
-131. Kai nereik tau jau mokytis, nes gyvenimo mokyklos pamokytas
-132. Kai pasakai, ir jei supranta, tai supranta, nes nesiruoši aiškint
-133. Vaikai, kai palangoj tėvas išnuomoja 15min mašinytę elektrinę
-134. Kai pigiau išlėkt į turkus, nei Nidoj savaitgalį praleist
-135. Kobe, kai skrido lėktuvu
-136. Mano žmona atleidžia man, kad ji išdavė mane su kitu vyru
-137. Kai patenki į Skirmanto Malinausko video
-138. Kai Maximoj reik pirkt 2 pakelius vanilinio cukraus, kad gautum 10ct nuolaidą
-139. Kai nevalgai vištos, nes ją gaidys pisa
-140. Kai plyšusį indusas boltu veža namo
-141. Šašlykas, kai ant jo užpili alaus
-142. Kai turguj užkalbina čigonas
-143. Močiutės kai medžių lapai nusidažo auksu
-144. Kai nežinomas numeris sako, kad reikia skubiai sumokėti baudą, kad išvengtum baudžiako
-145. Klajumas, po tų neužaugų skandalo
-146. Kai pasakai helou vynas, nes tipo helovinas
-147. Kaip reik išmušt velnius iš bonkos
-148. Kai myži krauju, bet pizdu gal išmiegosi, bus geriau
-149. Kaip atrodo žudikas, kuris nori nužudyti Mia
-150. Kai babcės 30min kasoj bando susimokėt mokesčius
-151. Bomžas, kai žiemą pamato laisvą laiptinę
-152. Lietuvis, kai kažkoks patiekalas padarytas iš bulvės
-153. Aš po dviejų fizikos pamokų
-154. Aš per regitros egzaminą
-155. Kitą dieną po gero užgerimo:
-156. Kai girtas už vairo įpūti 0,49
-157. Moteriškės, kai per FB live pardavinėja naujos kolekcijos suknelę
-158. Kaip džiaugies kai patenki į 4 atrankos etapą junior pozicijai už mažiau nei minimumą
-159. Tėvas kai per pusę metų pirmą kartą padaro valgyt - keptų bulvių
-160. Kai draugelis siūlo pasivaikšiot, bet tu jau eini alaus mylią
-161. Kai naktį atsikeli šlapioj lovoj
-162. Gintariukų pardavėja palanogoj
-163. Mergos kai išgirsdavo Laurį Reinks 2011 m.
-164. Tėvo reakcija kai pasakai, kad geriau jis nuo stogo nei lašas ant žemės
-165. Kai cut'inį cukrų, bet alaus įpist tai px
-166. Kai tavo pana skutas tarpukojį, kad išvaryt su panom į bardaką
+Katės be like
+Kai sakai "aš žinau, ką darau"
+Ką matai prie vartų į rojų
+Kaip atrodo žmogus, kurio mama nėštumo metu gėrė formosą.
+Kai per pirmą darbo pokalbį bandai apsimesti, kad esi blaivas.
+Kai, viskas buvo apskaičiuota, bet nemoki skaičiuot
+Kai netyčia įpisi didžiulį "like" messenger'yje
+Aš insulto metu
+Kai girtam atsirakina čakros ir pradedi geriau šnekėt rusiškai nei angliškai
+Kai trečią kartą klausi ką, bet vis tiek neišgirdai ir jau nefainai vėl klaust
+Kai antra pusė sako: "galiu kai ko paklaust?"
+Kai esi žydų kapinėse
+Kai pistelni kojos mažylį į lovos kampą
+Kai dabar nėra geriausi tavo vakarai
+Tavo paralyžiaus demonas:
+Kai mama atsiunčia video kaip DI gyvūnėliai pisasi
+Kai kažkas sako "kolidorius", o ne "koridorius"
+Kai pamatai babajų
+Aš jei pamatyčiau Putiną
+Kai bandau pagerint situaciją
+Negrai be like
+Kai marozai bando pagrasinti, kad atkirs veipą
+Grybauskaitė susitikus Liną Hermaną
+Mano pasitikėjimas savimi po vieno komplimento
+Kai per šeimos susitikimą paklausia, kada turėsi vaikų
+Kai paklausia kas paperdė
+Gyvas įrodymas, kad kontracepcija turėtų būti nemokama
+Kai netyčia pasakai "myliu tave" kasininkei, kuri pasakė "geros dienos"
+Kai netyčia palaikai akių kontaktą su žmogumi per pisuarą
+Kai netyčia palaikini žmogaus nuotrauką iš 2014 metų
+Kai mokytoja grasina, kad įpis 2, bet čia tik pagerintų tavo vidurkį
+Kai ateini į darbą 8:02 ir vadovas jau pisa protą
+Kai tavo dėdė pradeda aiškinti apie geopolitiką po ketvirto alaus
+Kai prapisa žalgiris
+Kai nerandi darbo pusę metų
+Kai ne į tą skylę
+Kai su savo kūrybinių industrijų diplomu gali įsidarbinti šilo kasininke
+Kai nusiperki sumuštinį su šlapenke iš habits'ų už 12Eur
+Kai reik į darbą 6 ryto, bet draugelis jau pas DJ užsakinėja degančią sambuką
+Antrokai kai klasėj pasako "take vanduo"
+Ką matai kai eini pro Kauną
+Kai siūlo žiauriai reikalingo draudimo
+Tėvas kai tau reik laikyt prožektorių kol jis taiso mašina
+Musulmonas kai pamato baikerį prie mečetės
+Kunigas kai pamato mažą berniuką
+Aš kai užpuls rusai
+Kai nueini į sporto salę 2 kartus
+Kai prie burgerio pasiemi coca-cola zero
+Kai pamatai savo crush su kita (-u)
+Ką aš 12-os metų įsivaizduoju prieš miegą
+Močiutė, kai neužleidi jai vietos autobuse
+Kai Trumpas vėl kažką nusišneka
+Pimpalas, kai jau trečia savaitė neliestas
+Mergina, kai galvojo, kad seksas pajūry bus žiauriai sexy, bet dabar tiesiog pilna mižė smėlio
+Kai pats turi išmokt, nes mokytojas niekam tikęs
+Dirkstys, kai jo paklausia kaip jam su ta ranka
+Kai stengiuos būt pozityvus kai viskas eina šiknon
+2020 metais kai kažkas triskart nusikosėja 
+Kai klausausi ką pasakoja draugas, kurio visi šaltiniai yra IG reels
+Kai antrą nakties žiūriu kaip indusai stato iš mėšlo namus
+15metis brokolinis, kai važiuoja su kibiriuku
+Kai dirbi su Word'u ir pajudinus lentelė viskas susipisa
+Kai sustabdo policija ir klausia "ar žinot ant kiek važiavot?"
+Kai stovi primyžęs kelnes, ir už tai kalti imigrantai
+Kai 40 metų diedas pamato 18-ines Taboo
+Kai įeini į tėvų kambarį, bet jie imtyniauja po kaldra
+Kai išsiaiškini, kad WWE yra fake
+Kai močiutė kiša tau šaltienos 
+Apie ką kalba podcast'ai:
+Kai kaimynas pradeda pjaut žolę 6 ryto šeštadienį
+Padavėjas, kai sushi valgai su šakute, o ne pagaliukais
+Kai draugas paklausia, kodėl ant tavo liniuotės pažymėta ties 6cm
+Kai ateini pas kažką į namus ir ten pakabinta "live, laugh, love" ženklas
+Kai supranti, kad tavo peak'as buvo 6-oj klasėj
+Kai skaičiuotuve parašai 80085 
+Mama, kai pamiršai ištraukt višta iš kameros
+Kai CV parašai, kad paskutinius pora metų dirbai vyresnysiuoju laisvo laiko koordinatoriumi
+Kai vadovas vadina komandą - "šeima"
+Kai jau atėjo tavo eilė prie kasos, bet mama dar negrįžo su svogūnais
+Kai jau Balandžio antra bet ji vis dar nėščia
+Kai jau esi beveik užmigęs, bet pradedi krist
+Kai tavo kelionė į Niagros krioklius sugadinta, nes kažkas juos vadina Viagros kriokliais
+Kai esi trečias ratas, ir ta pora pradeda pyktis
+Kai pedalistas su savo šikninėm tympom stabdo visą eismą, nes "cycling is life" 
+Kai Ievutė padarė viską ką galėjo
+Kai gyvenimas Dubajuj ne toks šokoladinis
+Kai tave atleidžia iš darbo, bet vis tiek kaltas Lanscbergių klanas
+Kai per kalėdas močiutė sako: "visai nieko nevalgot, neskanu?"
+Kai vidurį trečiadienio ima kablys
+Kai per kalėdas tau anūkėlis išverda mačos aguonpienio
+Kai tu nenusigeri, bet nusinolseptynini
+Kai didžiausia savidestrukcinė spiralė esi pats sau
+Benas Lastauskas, kai žiauriai užstumia ant padelistų
+Migrantai, kai juos teisme svarsto dėl deportacijos 
+Tas kolega, kur su iqosu rankoj paaiškina visiems darbe kas ir kodėl UTMA įvyko, nes viską žino
+Kai žiauriai jau pavargai penkta diena iš eilės sėdėt ant patogios ofisinės kėdės ir žiūrėt į monitorių
+Padelistai, kai jau trečia diena nepasipisę į subinę
+Kai senelis aiškina, kad prie ruso LGBT nebuvo
+Kai tu ne storas, tavo kaulai stambūs
+Kai "kiss cam" atsisuka į tave, bet sėdi prie sesės
+Kai išduodi antrą pusę, bet negali savęs valdyt, nes tu gi ožiaragis
+Kai paprašai ChatGPT sporto programos ir mitybos, nes db pz kai sportuosi
+Kai paklausi ChatGPT ar tau reik nusižudyt ir jis atsako "Tai puiki idėja!" ir duoda argumentų kodėl
+Kai bandai kažką užvartyt ant bazaro, bet sumikčioji
+Kai tavo vadovas neišleidžia tavęs iš darbo, švęsti Adamkaus 100 metų gimtadienio
+Kai Lietuvos didžiausias pijokas sako, kad su Saboniu NBA žaidė
+Kai tavo šuo pamato tavę nuogą pirmą kartą
+Autobuso vairuotojas, kai prieš nosį uždaro duris
+Kai tėvas sako "aš tavo amžiaus jau šeimą turėjau", bet jau dabar nebeturi
+Kai ofisinė avis su savo paskoliniu popieriniu kotedžu pisa prota, kaip reik gyvent
+Brokoliniai, kai įpisa veipą, kuriame galima scrollint IG
+Kai antrokas jau vaikšto su naujausiu Iphone
+Kai bandai būt nonchalant, bet viduj šiaip blk chalant
+Kai šuo pradeda agresyviai dulkint tavo koją
+Kai 7 ryto girtas prasilenki su vaikais, kurie eina į mokyklą
+Kai nusičiaudi ir senelis pasiūlo susiglamžiusią nušniurkštą nosinę
+Kai pasigooglini kodėl tau skaudą galvą, bet atsakymas - vėžys
+Kai Jeffrey Bezos sako, kad pinigai neatneša laimės
+Kai Gruodžio 31d. Pasakai "iki kitų metų" 
+Kai vaikas išvadina tave simp'u, nes nupirkai savo žmonai gėlių
+Kai tau virš 18 metų, bet dar naudojies Snapchat'u
+Kai atsisėdai ant bybio, bet neskanus tortas
+Kai atėjai į darbą girtas, bet nebuvo kitos išeities
+Kai bandai atsiprašyt savo mergos, kad privertei ją permiegot su padelio treneriu
+Kai mokytoja paprašo parodyt namų darbus
+Kai nereik tau jau mokytis, nes gyvenimo mokyklos pamokytas
+Kai pasakai, ir jei supranta, tai supranta, nes nesiruoši aiškint
+Vaikai, kai palangoj tėvas išnuomoja 15min mašinytę elektrinę
+Kai pigiau išlėkt į turkus, nei crem de la crem advento kalendorius
+Kobe, kai skrido lėktuvu
+Mano žmona atleidžia man, kad ji išdavė mane su kitu vyru:
+Kai patenki į Skirmanto Malinausko video
+Kai nusipirkai 2 grietines, kad gautum 15ct nuolaidą, nes taip labiau apsimoka
+Kai indusas tave pylšusį boltu veža namo
+Šašlykas, kai ant jo užpili alaus
+Kai turguj užkalbina čigonas
+Močiutės kai medžių lapai nusidažo auksu
+Kai tavo sūnus pateko į avariją tai dabar reik tele2 kuponais jam persiųst pinigų
+Klajumas, po tų neužaugų skandalo
+Kai pasakai helou vynas, nes tipo helovinas
+Kaip reik išmušt velnius iš bonkos
+Kai myži krauju, bet pizdu gal išmiegosi, bus geriau
+Kaip atrodo žudikas, kuris nori nužudyti Mia
+Kai babcės 30min kasoj bando susimokėt mokesčius
+Bomžas, kai žiemą pamato laisvą laiptinę 
+Lietuvis, kai kažkoks patiekalas padarytas iš bulvės
+Aš po dviejų fizikos pamokų
+Aš per regitros egzaminą
+Kitą dieną po gero užgerimo:
+Kai girtas už vairo įpūti 0,49
+Moteriškės, kai per FB live pardavinėja naujos kolekcijos suknelę
+Kaip džiaugies kai patenki į 4 atrankos etapą junior pozicijai už mažiau nei minimumą
+Tėvas kai per pusę metų pirmą kartą padaro valgyt - keptų bulvių
+Kai draugelis siūlo pasivaikšiot, bet tu jau eini alaus mylią
+Kai naktį atsikeli šlapioj lovoj
+Gintariukų pardavėja palanogoj:
+Mergos kai išgirsdavo Laurį Reinks 2011 m.
+Tėvo reakcija kai pasakai, kad geriau jis nuo stogo nei lašas ant žemės
+Kaip atrodo hotdog'o dešrelės viados degalinėj
+Kai bandai paaiškint bajerį, bet reikėjo ten būt
+Kai baliuj 3 ryto ištrauki gitarą
+Eilinis laidos "Kitas" dalyvis:
+Rusai, kai užpuls ir pamatys, kad Lietuva dar neišsprendus belyčių tualetų klausimo
+Kaip į tave žiūri tas rinktinis šaldytuve
+Kai taksistas sako "Aš žinau trumpesnį kelią"
+Ką matai IKI parduotuvėj
+Kauniečiai kai nelaimi chorų karų
+
+
