@@ -1,10 +1,11 @@
-// Emotikonai: serveris be priklausomybių (tik įtaisytieji Node.js moduliai).
+// Juokingos antraštės: serveris be priklausomybių (tik įtaisytieji Node.js moduliai).
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
 const PORT = process.env.PORT || 3000;
-const HAND_SIZE = 7;
+const HAND_SIZE = 5;            // tiek kortų galima turėti rankoje (plius „Parašyk savo“)
+const ONLINE_MS = 50 * 1000;    // žaidėjas laikomas prisijungusiu, jei matėme jį per 50 s
 const rooms = {};
 
 function loadCards() {
@@ -19,7 +20,8 @@ const shuffle = a => {
   }
   return a;
 };
-const rid = () => Math.random().toString(36).slice(2, 10);
+const rid = () => Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
+const norm = s => String(s).trim().toLowerCase();
 function newCode() {
   let c;
   do {
@@ -35,19 +37,54 @@ function draw(r) {
   }
   return r.deck.pop() || null;
 }
+// Korta grąžinama į atsitiktinę kaladės vietą.
+const toDeck = (r, text) => r.deck.splice(Math.floor(Math.random() * (r.deck.length + 1)), 0, text);
+const online = p => !!p.conn && Date.now() - p.seen < ONLINE_MS;
+
 function addPlayer(r, name) {
-  const p = { id: rid(), name: name.slice(0, 20), score: 0, hand: [], conn: null };
+  const p = { id: rid(), name: name.slice(0, 20), score: 0, hand: [], conn: null, seen: Date.now() };
   r.players.push(p);
   return p;
+}
+// Pašalina žaidėją (išėjo pats arba išmetė šeimininkas) ir sutvarko raundą.
+function removePlayer(r, id, reason) {
+  const idx = r.players.findIndex(p => p.id === id);
+  if (idx < 0) return;
+  const p = r.players[idx];
+  p.hand.forEach(t => toDeck(r, t));
+  const sub = r.subs[id];
+  if (sub && !sub.free) toDeck(r, sub.text);
+  delete r.subs[id];
+  r.revealed = r.revealed.filter(x => x !== id);
+  if (p.conn) {
+    try { p.conn.write('data: ' + JSON.stringify({ gone: reason }) + '\n\n'); p.conn.end(); } catch (e) {}
+    p.conn = null;
+  }
+  r.players.splice(idx, 1);
+  if (!r.players.length) { delete rooms[r.code]; return; }
+  if (r.hostId === id) r.hostId = r.players[0].id;
+  if (r.judgeId === id) {
+    r.judgeSeat = idx; // kitas teisėjas: žaidėjas, kuris dabar sėdi šioje vietoje
+    if (r.phase === 'play') {
+      // Teisėjas dingo vidury raundo: pateiktos kortos grąžinamos, raundas pradedamas iš naujo.
+      for (const pid in r.subs) {
+        const s = r.subs[pid], owner = r.players.find(x => x.id === pid);
+        if (s.free) continue;
+        if (owner && owner.hand.length < HAND_SIZE) owner.hand.push(s.text); else toDeck(r, s.text);
+      }
+      startRound(r, r.players[idx % r.players.length]);
+    }
+  }
 }
 function view(r, pid) {
   const me = r.players.find(p => p.id === pid);
   const subCount = Object.keys(r.subs).length;
+  const need = r.players.filter(p => p.id !== r.judgeId).length;
   return {
-    code: r.code, phase: r.phase, round: r.round + 1, hostId: r.hostId, judgeId: r.judgeId, myId: pid,
-    players: r.players.map(p => ({ id: p.id, name: p.name, score: p.score, done: !!r.subs[p.id] })),
+    code: r.code, phase: r.phase, round: r.round + 1, hostId: r.hostId, judgeId: r.judgeId, myId: pid, handMax: HAND_SIZE,
+    players: r.players.map(p => ({ id: p.id, name: p.name, score: p.score, done: !!r.subs[p.id], online: online(p) })),
     deckCount: r.deck.length, discardCount: r.discard.length,
-    subCount, faceDown: subCount - r.revealed.length,
+    subCount, need, allIn: subCount >= need && need > 0, faceDown: subCount - r.revealed.length,
     answers: r.revealed.map(id => r.subs[id].text),
     discard: r.discard.slice(-150).reverse(),
     hand: me ? me.hand : [],
@@ -61,8 +98,8 @@ function broadcast(r) {
     if (p.conn) p.conn.write('data: ' + JSON.stringify(view(r, p.id)) + '\n\n');
   }
 }
-function startRound(r) {
-  r.judgeId = r.players[r.round % r.players.length].id;
+function startRound(r, judge) {
+  r.judgeId = judge.id;
   r.subs = {}; r.revealed = []; r.result = null; r.phase = 'play';
 }
 
@@ -74,29 +111,52 @@ function handle(body) {
     const custom = (body.cards || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
     const cards = custom.length >= 10 ? custom : loadCards();
     const r = { code: newCode(), phase: 'lobby', round: 0, players: [], subs: {}, revealed: [], result: null,
-      deck: shuffle(cards.slice()), discard: [], touched: Date.now() };
+      deck: shuffle(cards.slice()), discard: [], touched: Date.now(), judgeSeat: 0 };
     const p = addPlayer(r, name);
     r.hostId = p.id;
     rooms[r.code] = r;
     return { room: r.code, pid: p.id };
   }
-  const r = rooms[(room || '').toUpperCase()];
-  if (!r) return { error: 'Kambarys nerastas' };
+  const r = rooms[(room || '').toUpperCase().trim()];
+  if (!r) return { error: 'Kambarys nerastas', gone: true };
   if (action === 'join') {
     const name = (body.name || '').trim();
     if (!name) return { error: 'Įrašyk savo vardą' };
+    // Grįžtantis žaidėjas tuo pačiu vardu atgauna savo vietą, taškus ir kortas.
+    const same = r.players.find(p => norm(p.name) === norm(name));
+    if (same) {
+      if (online(same)) return { error: 'Žaidėjas tokiu vardu jau yra kambaryje. Pasirink kitą vardą.' };
+      same.seen = Date.now();
+      return { room: r.code, pid: same.id, back: true };
+    }
     if (r.players.length >= 12) return { error: 'Kambarys pilnas' };
     const p = addPlayer(r, name);
     broadcast(r);
     return { room: r.code, pid: p.id };
   }
   const me = r.players.find(p => p.id === pid);
-  if (!me) return { error: 'Nežinomas žaidėjas' };
-  if (action === 'start' && pid === r.hostId && r.phase === 'lobby') {
+  if (!me) return { error: 'Tavęs šiame kambaryje nebėra', gone: true };
+  me.seen = Date.now();
+  const isHost = pid === r.hostId;
+  const target = r.players.find(p => p.id === body.target);
+
+  if (action === 'ping') {
+    return { ok: true };
+  } else if (action === 'leave') {
+    removePlayer(r, pid, 'left');
+  } else if (action === 'kick') {
+    if (!isHost) return { error: 'Tai gali tik kambario kūrėjas' };
+    if (!target || target.id === pid) return { error: 'Neteisingas žaidėjas' };
+    removePlayer(r, target.id, 'kicked');
+  } else if (action === 'score') {
+    if (!isHost) return { error: 'Tai gali tik kambario kūrėjas' };
+    if (!target) return { error: 'Neteisingas žaidėjas' };
+    target.score = Math.max(0, target.score + (body.delta > 0 ? 1 : -1));
+  } else if (action === 'start' && isHost && r.phase === 'lobby') {
     if (r.players.length < 3) return { error: 'Reikia bent 3 žaidėjų' };
-    startRound(r);
+    startRound(r, r.players[0]);
   } else if (action === 'draw') {
-    if (me.hand.length >= HAND_SIZE) return { error: 'Rankoje jau yra 7 kortos' };
+    if (me.hand.length >= HAND_SIZE) return { error: 'Rankoje jau yra ' + HAND_SIZE + ' kortos' };
     const c = draw(r);
     if (c) me.hand.push(c); else return { error: 'Kortų nebeliko' };
   } else if (action === 'submit' && r.phase === 'play' && pid !== r.judgeId && !r.subs[pid]) {
@@ -110,6 +170,8 @@ function handle(body) {
     if (!text) return { error: 'Pirmiausia ką nors parašyk' };
     r.subs[pid] = { text, free };
   } else if (action === 'reveal' && r.phase === 'play' && pid === r.judgeId) {
+    const need = r.players.filter(p => p.id !== r.judgeId).length;
+    if (Object.keys(r.subs).length < need) return { error: 'Palauk, kol visi žaidėjai pateiks kortas' };
     // Atverčiama atsitiktinė neatversta korta, kad nebūtų aišku, kas ją pateikė.
     const hidden = Object.keys(r.subs).filter(id => !r.revealed.includes(id));
     if (!hidden.length) return { error: 'Neatverstų kortų nėra' };
@@ -125,11 +187,13 @@ function handle(body) {
     r.revealed.forEach(id => r.discard.push({ text: r.subs[id].text, free: !!r.subs[id].free, win: id === winId, by: r.players.find(p => p.id === id).name }));
     r.result = { winner: w.name, text: r.subs[winId].text, all };
     r.phase = 'result';
-  } else if (action === 'next' && r.phase === 'result' && (pid === r.judgeId || pid === r.hostId)) {
+  } else if (action === 'next' && r.phase === 'result' && (pid === r.judgeId || isHost)) {
     r.round++;
-    startRound(r);
+    const i = r.players.findIndex(p => p.id === r.judgeId);
+    const seat = i >= 0 ? i + 1 : r.judgeSeat;
+    startRound(r, r.players[seat % r.players.length]);
   }
-  broadcast(r);
+  if (rooms[r.code]) broadcast(r);
   return { ok: true };
 }
 
@@ -146,9 +210,10 @@ http.createServer((req, res) => {
     const p = r && r.players.find(x => x.id === url.searchParams.get('pid'));
     if (!p) { res.writeHead(404); return res.end(); }
     res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', Connection: 'keep-alive' });
-    p.conn = res;
-    res.write('data: ' + JSON.stringify(view(r, p.id)) + '\n\n');
-    req.on('close', () => { if (p.conn === res) p.conn = null; });
+    if (p.conn && p.conn !== res) { try { p.conn.end(); } catch (e) {} }
+    p.conn = res; p.seen = Date.now();
+    broadcast(r); // kiti mato, kad žaidėjas vėl prisijungęs
+    req.on('close', () => { if (p.conn === res) { p.conn = null; if (rooms[r.code]) broadcast(r); } });
     return;
   }
   if (req.method === 'POST' && url.pathname === '/api') {
@@ -165,11 +230,19 @@ http.createServer((req, res) => {
   res.writeHead(404); res.end();
 }).listen(PORT, () => console.log('Žaidimas veikia, prievadas ' + PORT));
 
-// Palaiko ryšį gyvą ir išvalo senus kambarius.
+// Palaiko ryšį gyvą, atnaujina prisijungusių žaidėjų būseną ir išvalo senus kambarius.
+const wasOnline = {};
 setInterval(() => {
   for (const code in rooms) {
     const r = rooms[code];
     if (Date.now() - r.touched > 6 * 3600 * 1000) { delete rooms[code]; continue; }
-    for (const p of r.players) if (p.conn) p.conn.write(': ping\n\n');
+    let changed = false;
+    for (const p of r.players) {
+      if (p.conn) p.conn.write(': ping\n\n');
+      const on = online(p);
+      if (wasOnline[p.id] !== undefined && wasOnline[p.id] !== on) changed = true;
+      wasOnline[p.id] = on;
+    }
+    if (changed) { const t = r.touched; broadcast(r); r.touched = t; }
   }
-}, 25000);
+}, 15000);
