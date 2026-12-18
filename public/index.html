@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Emotikonai</title>
+<title>Juokingos antraštės</title>
 <style>
 :root{--bg:#232a40;--panel:#2c3552;--line:#3d4768;--ink:#f1f3fa;--mute:#98a1c0;--acc:#f2b84b;--ok:#5fd4a0;--paper:#fbf8f1;--paperline:#d9d2c3;--text:#1d2030}
 *{box-sizing:border-box}
@@ -48,36 +48,95 @@ textarea{min-height:84px}
 .ov{position:fixed;inset:0;background:#10142099;backdrop-filter:blur(3px);overflow:auto;padding:16px;z-index:5}
 .ov .in{max-width:660px;margin:auto;background:var(--bg);border-radius:16px;padding:14px;border:1px solid var(--line)}
 summary{cursor:pointer;margin:6px 0}
+/* Išėjimo mygtukas kampe */
+body.ingame{padding-top:58px}
+.back-btn{position:fixed;top:12px;left:12px;z-index:4;font:inherit;font-size:14px;font-weight:700;padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:0 4px 10px #0005}
+/* Iššokančios kortelės (patvirtinimas, žaidėjo meniu) */
+.modal{position:fixed;inset:0;background:#10142099;backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:6;animation:fade .15s}
+.modal .pop{background:var(--paper);color:var(--text);border-radius:16px;padding:20px;width:100%;max-width:340px;box-shadow:0 2px 0 #cfc7b6,0 18px 40px #0008;animation:pop .2s cubic-bezier(.2,1.4,.5,1)}
+.modal h3{margin:0 0 6px;font-size:19px}.modal p{margin:0 0 10px;color:#4b5068;font-size:15px}
+.modal .b.g{background:#e8e2d4;color:var(--text)}
+.modal .b.red{background:#d9534f;color:#fff}
+.pts{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0}
+.pts button{font:inherit;font-size:24px;font-weight:800;width:56px;height:56px;border-radius:50%;border:0;background:#e8e2d4;color:var(--text);cursor:pointer}
+.pts .num{font-size:34px;font-weight:800;min-width:50px;text-align:center}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.dots{font:inherit;font-size:20px;font-weight:800;line-height:1;background:none;border:0;color:var(--mute);cursor:pointer;padding:2px 10px;margin-left:4px;border-radius:8px}
+.dots:hover{background:var(--panel);color:var(--ink)}
+.off{opacity:.45}.offtag{font-size:11px;color:var(--mute);margin-left:6px}
 </style>
 </head>
 <body>
-<h1>Emotikonai</h1>
+<h1>Juokingos antraštės</h1>
 <div id="app"></div>
 <script>
 const app = document.getElementById('app');
-let S = null, es = null, sel = null, pickSel = null, showDiscard = false, msg = '', draft = '', home = { name: localStorage.getItem('name') || '' };
+let S = null, es = null, sel = null, pickSel = null, lastAns = 0, showDiscard = false, msg = '', draft = '', modal = null, retry = null;
+const home = { name: localStorage.getItem('name') || '', room: localStorage.getItem('lastRoom') || '' };
 
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const sess = () => { try { return JSON.parse(localStorage.getItem('sess')); } catch (e) { return null; } };
 const kortos = n => (n % 10 === 1 && n % 100 !== 11) ? 'korta' : (n % 10 === 0 || (n % 100 >= 11 && n % 100 <= 19)) ? 'kortų' : 'kortos';
 const zaid = n => (n % 10 === 1 && n % 100 !== 11) ? 'žaidėjas' : (n % 10 === 0 || (n % 100 >= 11 && n % 100 <= 19)) ? 'žaidėjų' : 'žaidėjai';
+const taskai = n => (n % 10 === 1 && n % 100 !== 11) ? 'taškas' : (n % 10 === 0 || (n % 100 >= 11 && n % 100 <= 19)) ? 'taškų' : 'taškai';
 const lng = t => t.length > 70 ? ' long' : '';
 
 async function api(body) {
   const r = await fetch('/api', { method: 'POST', body: JSON.stringify(body) });
   return r.json();
 }
-function connect(room, pid) {
-  if (es) es.close();
-  localStorage.setItem('sess', JSON.stringify({ room, pid }));
-  es = new EventSource('/events?room=' + room + '&pid=' + pid);
-  es.onmessage = e => { S = JSON.parse(e.data); render(); };
-  es.onerror = () => { if (es.readyState === 2) { localStorage.removeItem('sess'); S = null; msg = 'Šis žaidimas nebepasiekiamas.'; render(); } };
+// Grįžimas į pradžios ekraną (išėjus, išmetus ar dingus kambariui).
+function goHome(text) {
+  if (es) { es.onerror = null; es.close(); es = null; }
+  clearTimeout(retry);
+  localStorage.removeItem('sess');
+  S = null; modal = null; showDiscard = false; sel = null; pickSel = null; msg = text || '';
+  render();
 }
+function connect(room, pid) {
+  if (es) { es.onerror = null; es.close(); }
+  clearTimeout(retry);
+  localStorage.setItem('sess', JSON.stringify({ room, pid }));
+  localStorage.setItem('lastRoom', room); home.room = room;
+  es = new EventSource('/events?room=' + room + '&pid=' + pid);
+  es.onmessage = e => {
+    const d = JSON.parse(e.data);
+    if (d.gone === 'kicked') return goHome('Kambario kūrėjas pašalino tave iš žaidimo.');
+    if (d.gone) return goHome('');
+    S = d; render();
+  };
+  // Ryšys nutrūko (užrakintas telefonas, prastas internetas, serveris persikrauna).
+  // Sesija neištrinama: tikrinama, ar kambarys dar yra, ir jungiamasi iš naujo.
+  es.onerror = () => { if (es.readyState === 2) recheck(); };
+}
+async function recheck() {
+  const s = sess();
+  if (!s) return;
+  clearTimeout(retry);
+  try {
+    const r = await api({ action: 'ping', room: s.room, pid: s.pid });
+    if (r.gone) return goHome(r.error === 'Kambarys nerastas' ? 'Šis žaidimas nebeegzistuoja. Gal serveris buvo perkrautas?' : 'Tavęs šiame kambaryje nebėra.');
+    connect(s.room, s.pid);
+  } catch (e) {
+    retry = setTimeout(recheck, 3000); // serveris nepasiekiamas, bandoma vėl
+  }
+}
+// Grįžus į naršyklės langą (pvz. atrakinus telefoną), ryšys atnaujinamas iškart.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && sess() && (!es || es.readyState !== 1)) recheck();
+});
+// Kas 20 s pranešama serveriui, kad žaidėjas vis dar čia.
+setInterval(() => { const s = sess(); if (s && document.visibilityState === 'visible') api({ action: 'ping', room: s.room, pid: s.pid }).catch(() => {}); }, 20000);
+
 async function act(a) {
   const s = sess();
-  const r = await api({ ...a, room: s.room, pid: s.pid });
-  if (r.error) { msg = r.error; render(); } else msg = '';
+  if (!s) return;
+  try {
+    const r = await api({ ...a, room: s.room, pid: s.pid });
+    if (r.gone) return goHome('Tavęs šiame kambaryje nebėra.');
+    if (r.error) { msg = r.error; render(); } else msg = '';
+  } catch (e) { msg = 'Nepavyko susisiekti su serveriu. Bandyk dar kartą.'; render(); }
 }
 async function enter(kind) {
   const name = document.getElementById('name').value.trim();
@@ -94,7 +153,10 @@ function render() {
   const ae = document.activeElement, keep = ae && ae.id === 'own';
   if (keep) draft = ae.value;
   if (S && S.phase === 'result') { sel = null; pickSel = null; }
-  app.innerHTML = S ? game() : homeView();
+  if (S && S.answers && S.answers.length !== lastAns) { pickSel = null; lastAns = S.answers.length; }
+  if (S && modal && modal.type === 'player' && !S.players.some(p => p.id === modal.id)) modal = null;
+  document.body.classList.toggle('ingame', !!S);
+  app.innerHTML = S ? game() + modalView() : homeView();
   const own = document.getElementById('own');
   if (own) { own.value = draft; if (keep) own.focus(); }
 }
@@ -103,42 +165,67 @@ function homeView() {
   <button class="b" onclick="enter('create')">Sukurti naują žaidimą</button>
   <details><summary class="mute">Naudoti savo korteles šiam žaidimui (nebūtina)</summary>
   <textarea id="cards" placeholder="Įklijuok korteles čia, po vieną eilutėje. Jei paliksi tuščią, bus naudojama standartinė kaladė."></textarea></details></div>
-  <div class="cardbox"><input id="room" placeholder="Kambario kodas" maxlength="4" style="text-transform:uppercase">
-  <button class="b g" onclick="enter('join')">Prisijungti prie žaidimo</button></div>
+  <div class="cardbox"><input id="room" placeholder="Kambario kodas" maxlength="4" style="text-transform:uppercase" value="${esc(home.room)}">
+  <button class="b g" onclick="enter('join')">Prisijungti prie žaidimo</button>
+  <div class="mute">Jei išėjai netyčia, prisijunk tuo pačiu vardu ir atgausi savo taškus bei kortas.</div></div>
   <div class="err">${esc(msg)}</div>`;
 }
 function board() {
+  const host = S.hostId === S.myId;
   return S.players.map(p =>
-    `<div class="row"><span><b>${esc(p.name)}</b>${p.id === S.myId ? ' (tu)' : ''}${p.id === S.judgeId ? '<span class="pill">Teisėjas</span>' : ''}${S.phase === 'play' && p.done ? '<span class="pill ok">sužaidė</span>' : ''}</span><b>${p.score}</b></div>`
+    `<div class="row ${p.online ? '' : 'off'}"><span><b>${esc(p.name)}</b>${p.id === S.myId ? ' (tu)' : ''}${p.id === S.hostId ? '<span class="offtag">kūrėjas</span>' : ''}${p.id === S.judgeId && S.phase !== 'lobby' ? '<span class="pill">Teisėjas</span>' : ''}${S.phase === 'play' && p.done ? '<span class="pill ok">sužaidė</span>' : ''}${p.online ? '' : '<span class="offtag">neprisijungęs</span>'}</span>` +
+    `<span><b>${p.score}</b>${host ? `<button class="dots" title="Valdyti žaidėją" onclick="modal={type:'player',id:'${p.id}',confirm:false};render()">⋮</button>` : ''}</span></div>`
   ).join('');
+}
+function modalView() {
+  if (!modal) return '';
+  const close = `onclick="if(event.target===this){modal=null;render()}"`;
+  if (modal.type === 'leave') {
+    return `<div class="modal" ${close}><div class="pop"><h3>Išeiti iš kambario?</h3><p>Ar tikrai nori išeiti? Tavo taškai ir kortos dings.</p>
+      <button class="b red" onclick="leave()">Taip, išeiti</button><button class="b g" onclick="modal=null;render()">Likti žaidime</button></div></div>`;
+  }
+  const p = S.players.find(x => x.id === modal.id);
+  if (!p) return '';
+  if (modal.confirm) {
+    return `<div class="modal" ${close}><div class="pop"><h3>Išmesti ${esc(p.name)}?</h3><p>Žaidėjas bus pašalintas iš kambario, o jo kortos grąžintos į kaladę. Jis galės vėl prisijungti su kambario kodu.</p>
+      <button class="b red" onclick="act({action:'kick',target:'${p.id}'});modal=null;render()">Taip, išmesti</button><button class="b g" onclick="modal.confirm=false;render()">Atšaukti</button></div></div>`;
+  }
+  return `<div class="modal" ${close}><div class="pop"><h3>${esc(p.name)}</h3><p>${p.online ? 'Prisijungęs' : 'Neprisijungęs'}</p>
+    <div class="pts"><button onclick="act({action:'score',target:'${p.id}',delta:-1})" ${p.score <= 0 ? 'disabled style="opacity:.4"' : ''}>−</button><span class="num">${p.score}</span><button onclick="act({action:'score',target:'${p.id}',delta:1})">+</button></div>
+    <div class="mute" style="text-align:center;color:#6a6f85">${taskai(p.score)}</div>
+    ${p.id !== S.myId ? `<button class="b red" onclick="modal.confirm=true;render()">Išmesti iš kambario</button>` : ''}
+    <button class="b g" onclick="modal=null;render()">Uždaryti</button></div></div>`;
 }
 function sec(t, hint) { return `<div class="sec"><h2>${t}</h2><span>${hint || ''}</span></div>`; }
 function game() {
-  const me = S.myId, judge = S.judgeId === me, host = S.hostId === me;
+  const me = S.myId, judge = S.judgeId === me, host = S.hostId === me, max = S.handMax;
   const jn = (S.players.find(p => p.id === S.judgeId) || {}).name;
-  let h = '';
+  let h = `<button class="back-btn" onclick="modal={type:'leave'};render()">← Išeiti</button>`;
   if (S.phase === 'lobby') {
     h += `<div class="mute" style="text-align:center">Kambario kodas</div><div class="code">${S.code}</div><div class="cardbox">${board()}</div>`;
     h += host ? `<button class="b" onclick="act({action:'start'})" ${S.players.length < 3 ? 'disabled' : ''}>Pradėti žaidimą (${S.players.length} ${zaid(S.players.length)})</button><div class="mute">Reikia bent 3 žaidėjų.</div>`
-              : '<div class="mute">Laukiama, kol šeimininkas pradės žaidimą…</div>';
+              : '<div class="mute">Laukiama, kol kūrėjas pradės žaidimą…</div>';
     return h + `<div class="err">${esc(msg)}</div>`;
   }
   h += `<div class="mute">Kambarys ${S.code} · ${S.round} raundas · Teisėjas: ${esc(jn)}${judge ? ' (tu)' : ''}</div>`;
   // Kaladės
-  const canDraw = S.hand.length < 7 && (S.deckCount > 0 || S.discardCount > 0);
+  const canDraw = S.hand.length < max && (S.deckCount > 0 || S.discardCount > 0);
   h += `<div class="piles">
-    <div class="pile"><div class="stack deck"><button class="k back" ${canDraw ? '' : 'disabled style="opacity:.5;cursor:default"'} onclick="act({action:'draw'})"><span class="bigno">${S.deckCount}</span></button></div><div class="lab">Traukimo kaladė</div><div class="cnt">${S.hand.length >= 7 ? 'ranka pilna' : 'spausk, kad ištrauktum'}</div></div>
+    <div class="pile"><div class="stack deck"><button class="k back" ${canDraw ? '' : 'disabled style="opacity:.5;cursor:default"'} onclick="act({action:'draw'})"><span class="bigno">${S.deckCount}</span></button></div><div class="lab">Traukimo kaladė</div><div class="cnt">${S.hand.length >= max ? 'ranka pilna' : 'spausk, kad ištrauktum'}</div></div>
     <div class="pile"><div class="stack disc"><button class="k face" onclick="showDiscard=true;render()"><span class="bigno">${S.discardCount}</span></button></div><div class="lab">Išmestos kortos</div><div class="cnt">spausk, kad peržiūrėtum</div></div></div>`;
   // Pateiktos kortos
   if (S.phase === 'play') {
-    const hint = judge ? (S.faceDown ? 'Spausk kortą, kad ją atverstum' : (S.answers.length ? 'Išrink mėgstamiausią' : '')) : 'Apverstos, kol teisėjas jas atvers';
+    const canReveal = judge && S.allIn && S.faceDown > 0;
+    const count = `${S.subCount} iš ${S.need} pateikė`;
+    const hint = !S.allIn ? count + (judge ? ' · atversti galėsi, kai pateiks visi' : '')
+      : judge ? (S.faceDown ? 'Spausk kortą, kad ją atverstum' : 'Išrink mėgstamiausią') : (S.faceDown ? 'Teisėjas atverčia kortas' : 'Teisėjas renkasi');
     h += sec('Pateiktos kortos', hint) + '<div class="grid">';
     S.answers.forEach((a, i) => h += `<button class="k face${lng(a)} ${pickSel === i ? 'sel' : ''}" ${judge ? `onclick="pickSel=${i};render()"` : 'style="cursor:default"'}>${esc(a)}</button>`);
-    for (let i = 0; i < S.faceDown; i++) h += `<button class="k back ${judge ? 'tap' : ''}" ${judge ? "onclick=\"act({action:'reveal'})\"" : 'style="cursor:default"'}></button>`;
+    for (let i = 0; i < S.faceDown; i++) h += `<button class="k back ${canReveal ? 'tap' : ''}" ${canReveal ? "onclick=\"act({action:'reveal'})\"" : 'style="cursor:default"'}></button>`;
     h += '</div>';
     if (!S.subCount) h += '<div class="mute">Dar nėra pateiktų kortų.</div>';
     if (judge) {
-      if (!S.subCount) h += '<div class="mute">Paleisk vaizdo įrašą visiems ir palauk, kol žaidėjai pateiks kortas.</div>';
+      if (!S.allIn) h += '<div class="mute">Paleisk vaizdo įrašą visiems ir palauk, kol visi žaidėjai pateiks kortas.</div>';
       else h += `<button class="b" ${(pickSel === null || S.faceDown > 0) ? 'disabled' : ''} onclick="act({action:'pick',index:pickSel});pickSel=null">Išrinkti šią kortą</button>` + (S.faceDown > 0 ? '<div class="mute">Pirmiausia atverk visas kortas.</div>' : '');
     }
   } else if (S.phase === 'result') {
@@ -150,7 +237,7 @@ function game() {
   }
   // Ranka
   const canPlay = S.phase === 'play' && !judge && S.mySub === null;
-  h += sec('Tavo ranka', 'Matai tik tu');
+  h += sec('Tavo ranka', `${S.hand.length} iš ${max} · matai tik tu`);
   if (S.phase === 'play' && judge) h += '<div class="mute" style="margin-top:10px">Šį raundą esi teisėjas, todėl kortos nežaidi.</div>';
   if (S.phase === 'play' && !judge && S.mySub !== null) h += '<div class="mute" style="margin-top:10px">Kortą pateikei. Laukiama kitų…</div>';
   h += '<div class="grid">';
@@ -159,12 +246,16 @@ function game() {
   h += '</div>';
   if (canPlay && sel === 'blank') h += `<textarea id="own" maxlength="200" placeholder="Parašyk savo antraštę ant kortos…"></textarea><button class="b" onclick="sendOwn()">Žaisti šią kortą</button>`;
   else if (canPlay && typeof sel === 'number' && S.hand[sel] !== undefined) h += `<button class="b" onclick="act({action:'submit',card:sel});sel=null">Žaisti šią kortą</button>`;
-  h += sec('Taškai') + board();
+  h += sec('Taškai', host ? 'Spausk ⋮, kad valdytum žaidėją' : '') + board();
   if (showDiscard) {
     h += `<div class="ov"><div class="in"><button class="b g" onclick="showDiscard=false;render()">Uždaryti</button>${sec('Išmestos kortos', S.discardCount + ' ' + kortos(S.discardCount))}<div class="grid">` +
       (S.discard.length ? S.discard.map(c => `<div class="k face${lng(c.text)} ${c.win ? 'win' : ''}" style="cursor:default"><span>${esc(c.text)}</span><span class="by">${esc(c.by)}${c.free ? ' · savo' : ''}</span>${c.win ? '<span class="tagw">LAIMĖJO</span>' : ''}</div>`).join('') : '<div class="mute">Čia dar nieko nėra.</div>') + '</div></div></div>';
   }
   return h + `<div class="err">${esc(msg)}</div>`;
+}
+async function leave() {
+  await act({ action: 'leave' });
+  goHome('');
 }
 function sendOwn() {
   const t = document.getElementById('own').value.trim();
