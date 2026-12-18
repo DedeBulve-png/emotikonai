@@ -26,7 +26,7 @@ h1{font-size:28px;margin:22px 0 12px;text-align:center;letter-spacing:3px;text-t
 /* Kortos */
 .k{aspect-ratio:5/7;border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:inherit;font-size:14px;font-weight:600;line-height:1.25;width:100%;margin:0;border:0;cursor:pointer;transition:transform .12s;overflow:hidden;word-break:break-word}
 .k.face{background:var(--paper);color:var(--text);border:1px solid var(--paperline);box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px #e7c98a,0 2px 0 #d9c194,0 6px 14px #0007}
-.k.long{font-size:11.5px;font-weight:500}
+.k.long{font-size:12.5px;line-height:1.2}.k.xlong{font-size:11.5px;line-height:1.15}
 .k .by{font-size:11px;font-weight:500;color:#8a5a40;margin-top:6px}
 .k.back{background:
   radial-gradient(circle,#f0c35a 0 2px,transparent 3px) 0 0/14px 14px,
@@ -97,7 +97,7 @@ const sess = () => { try { return JSON.parse(localStorage.getItem('sess')); } ca
 const kortos = n => (n % 10 === 1 && n % 100 !== 11) ? 'korta' : (n % 10 === 0 || (n % 100 >= 11 && n % 100 <= 19)) ? 'kortų' : 'kortos';
 const zaid = n => (n % 10 === 1 && n % 100 !== 11) ? 'žaidėjas' : (n % 10 === 0 || (n % 100 >= 11 && n % 100 <= 19)) ? 'žaidėjų' : 'žaidėjai';
 const taskai = n => (n % 10 === 1 && n % 100 !== 11) ? 'taškas' : (n % 10 === 0 || (n % 100 >= 11 && n % 100 <= 19)) ? 'taškų' : 'taškai';
-const lng = t => t.length > 70 ? ' long' : '';
+const lng = t => t.length > 110 ? ' xlong' : t.length > 70 ? ' long' : '';
 
 async function api(body) {
   const r = await fetch('/api', { method: 'POST', body: JSON.stringify(body) });
