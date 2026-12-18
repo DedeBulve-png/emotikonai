@@ -3,72 +3,89 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Juokingos antraštės</title>
+<title>Prajuokink mane</title>
 <style>
-:root{--bg:#232a40;--panel:#2c3552;--line:#3d4768;--ink:#f1f3fa;--mute:#98a1c0;--acc:#f2b84b;--ok:#5fd4a0;--paper:#fbf8f1;--paperline:#d9d2c3;--text:#1d2030}
+:root{--bg:#2a0a0f;--bg2:#4a1018;--panel:#3d0f16;--line:#6b2a22;--ink:#fbeed8;--mute:#d6a98a;--gold:#f0c35a;--gold2:#c8902c;--orange:#e8732c;--red:#b3202b;--ok:#f0c35a;--paper:#fdf6e6;--paperline:#e2cfa6;--text:#2a1410}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;padding:14px;max-width:660px;margin:auto}
-h1{font-size:22px;margin:6px 0 12px}
-.sec{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
-.sec h2{font-size:17px;margin:0;letter-spacing:.5px;text-transform:uppercase}.sec span{font-size:13px;color:var(--mute);text-align:right}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.4 system-ui,sans-serif;padding:14px;max-width:660px;margin:auto;min-height:100vh;
+ background:
+  radial-gradient(ellipse 90% 55% at 50% 0%,#e8732c33,transparent 70%),
+  repeating-linear-gradient(90deg,#ffffff06 0 2px,transparent 2px 38px,#00000022 38px 40px,transparent 40px 76px),
+  linear-gradient(180deg,var(--bg2),var(--bg) 60%)}
+/* Uždanga viršuje */
+body:before{content:"";position:fixed;left:0;right:0;top:0;height:16px;z-index:3;pointer-events:none;
+ background:radial-gradient(circle at 50% 0,#c22a32 0 13px,#7d141c 14px 15px,transparent 16px) 0 0/34px 16px repeat-x;filter:drop-shadow(0 3px 3px #0007)}
+h1{font-size:28px;margin:22px 0 12px;text-align:center;letter-spacing:3px;text-transform:uppercase;font-weight:900;
+ background:linear-gradient(180deg,#fff1c2,var(--gold) 45%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 2px 0 #5a1a0c) drop-shadow(0 0 14px #f0c35a55)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px;padding-top:14px;border-top:1px solid transparent;
+ border-image:linear-gradient(90deg,transparent,var(--gold2),transparent) 1}
+.sec h2{font-size:15px;margin:0;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}.sec span{font-size:15px;font-weight:700;color:var(--ink);text-align:right}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;margin:14px 0}
 /* Kortos */
 .k{aspect-ratio:5/7;border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:inherit;font-size:14px;font-weight:600;line-height:1.25;width:100%;margin:0;border:0;cursor:pointer;transition:transform .12s;overflow:hidden;word-break:break-word}
-.k.face{background:var(--paper);color:var(--text);border:1px solid var(--paperline);box-shadow:0 2px 0 #cfc7b6,0 6px 14px #0005}
+.k.face{background:var(--paper);color:var(--text);border:1px solid var(--paperline);box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px #e7c98a,0 2px 0 #d9c194,0 6px 14px #0007}
 .k.long{font-size:11.5px;font-weight:500}
-.k .by{font-size:11px;font-weight:500;color:#6a6f85;margin-top:6px}
-.k.back{background:repeating-linear-gradient(45deg,#4a5aa8 0 7px,#3f4e96 7px 14px);border:6px solid var(--paper);color:#fff;box-shadow:0 2px 0 #cfc7b6,0 6px 14px #0005;text-shadow:0 1px 2px #0008}
+.k .by{font-size:11px;font-weight:500;color:#8a5a40;margin-top:6px}
+.k.back{background:
+  radial-gradient(circle,#f0c35a 0 2px,transparent 3px) 0 0/14px 14px,
+  linear-gradient(135deg,#c22a32,#7d141c);
+ border:5px solid var(--gold);outline:2px solid #7d141c;outline-offset:-9px;color:#fff3d6;box-shadow:0 2px 0 var(--gold2),0 6px 14px #0007;text-shadow:0 1px 3px #000a}
 .k.back.tap{animation:pulse 1.8s infinite}
-@keyframes pulse{50%{transform:translateY(-4px)}}
-.k.blank{background:var(--paper) repeating-linear-gradient(transparent 0 24px,#d2cab8 24px 25px);background-position:0 30px;background-repeat:no-repeat;border:2px dashed #b9b09c;color:#6a6f85;justify-content:flex-start;padding-top:12px;font-weight:600;box-shadow:0 6px 14px #0005}
-.k.sel{transform:translateY(-8px);outline:3px solid var(--acc)}
-.k.win{outline:3px solid var(--ok)}
-.k.dead{cursor:default;opacity:.5}
-.tagw{font-size:11px;color:#1c7a55;font-weight:700;margin-top:4px}
+@keyframes pulse{50%{transform:translateY(-4px);box-shadow:0 2px 0 var(--gold2),0 0 18px #f0c35a99}}
+.k.blank{background:var(--paper) repeating-linear-gradient(transparent 0 24px,#e3cfa3 24px 25px);background-position:0 30px;background-repeat:no-repeat;border:2px dashed var(--gold2);color:#8a5a40;justify-content:flex-start;padding-top:12px;font-weight:700;box-shadow:0 6px 14px #0007}
+.k.sel{transform:translateY(-8px);outline:3px solid var(--orange);outline-offset:2px}
+.k.win{outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 22px #f0c35a88}
+.tagw{font-size:11px;color:var(--red);font-weight:800;margin-top:4px;letter-spacing:1px}
 /* Kaladės */
 .piles{display:flex;justify-content:center;gap:34px;margin:16px 0 6px}
 .pile{width:112px;text-align:center}
 .stack{position:relative;margin-bottom:12px}
 .stack .k{position:relative}
-.stack.deck .k.back{box-shadow:3px 3px 0 #cfc7b6,6px 6px 0 #4a5aa8,9px 9px 0 #cfc7b6,10px 14px 16px #0006}
-.stack.disc .k.face{box-shadow:3px 3px 0 #cfc7b6,6px 6px 0 #f1ede1,9px 9px 0 #cfc7b6,10px 14px 16px #0006}
-.pile .lab{font-size:13px;font-weight:600}.pile .cnt{font-size:12px;color:var(--mute)}
+.stack.deck .k.back{box-shadow:3px 3px 0 var(--gold2),6px 6px 0 #7d141c,9px 9px 0 var(--gold2),10px 14px 16px #0008}
+.stack.disc .k.face{box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px #e7c98a,3px 3px 0 #d9c194,6px 6px 0 #f5ead0,9px 9px 0 #d9c194,10px 14px 16px #0008}
+.pile .lab{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.5px}
 .bigno{font-size:26px;font-weight:800}
 /* Kita */
-input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#1a2034;color:var(--ink);font:inherit;margin:6px 0}
+input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#1c0609;color:var(--ink);font:inherit;margin:6px 0}
+input:focus,textarea:focus{outline:2px solid var(--gold2);border-color:transparent}
 textarea{min-height:84px}
-.b{font:inherit;font-weight:700;padding:13px 16px;border-radius:12px;border:0;background:var(--acc);color:#2a2112;width:100%;margin:10px 0;cursor:pointer}
-.b.g{background:var(--panel);color:var(--ink)}.b:disabled{opacity:.4;cursor:default}
-.mute{color:var(--mute);font-size:14px}.err{color:#ff8f8f;min-height:20px;font-size:14px}
-.code{font-size:46px;letter-spacing:8px;text-align:center;font-weight:800;color:var(--acc)}
-.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.pill{font-size:11px;font-weight:700;border-radius:20px;padding:2px 8px;margin-left:6px;background:var(--acc);color:#2a2112}
-.pill.ok{background:transparent;border:1px solid var(--ok);color:var(--ok)}
-.cardbox{background:var(--panel);border-radius:14px;padding:14px;margin:12px 0}
-.ov{position:fixed;inset:0;background:#10142099;backdrop-filter:blur(3px);overflow:auto;padding:16px;z-index:5}
-.ov .in{max-width:660px;margin:auto;background:var(--bg);border-radius:16px;padding:14px;border:1px solid var(--line)}
+.b{font:inherit;font-weight:800;letter-spacing:.5px;padding:13px 16px;border-radius:12px;border:0;background:linear-gradient(180deg,#ffd57a,var(--gold) 50%,var(--gold2));color:#3a1508;width:100%;margin:10px 0;cursor:pointer;box-shadow:0 3px 0 #8a5a1c,0 6px 14px #0006}
+.b:active{transform:translateY(2px);box-shadow:0 1px 0 #8a5a1c}
+.b.g{background:linear-gradient(180deg,#e8732c,#b8481a);color:#fff3e0;box-shadow:0 3px 0 #6e2a0c,0 6px 14px #0006}.b:disabled{opacity:.4;cursor:default}
+.mute{color:var(--mute);font-size:14px}.err{color:#ffb38a;min-height:20px;font-size:14px;text-align:center}
+.code{font-size:50px;letter-spacing:10px;text-align:center;font-weight:900;color:var(--gold);text-shadow:0 2px 0 #5a1a0c,0 0 20px #f0c35a66}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #6b2a2266}
+.pill{font-size:11px;font-weight:800;border-radius:20px;padding:2px 8px;margin-left:6px;background:var(--gold);color:#3a1508}
+.pill.ok{background:transparent;border:1px solid var(--orange);color:#ffb080}
+.cardbox{background:#1c060999;border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;box-shadow:inset 0 0 30px #0006}
+.ov{position:fixed;inset:0;background:#14040799;backdrop-filter:blur(3px);overflow:auto;padding:16px;z-index:5}
+.ov .in{max-width:660px;margin:auto;background:linear-gradient(180deg,var(--bg2),var(--bg));border-radius:16px;padding:14px;border:1px solid var(--gold2)}
 summary{cursor:pointer;margin:6px 0}
+.info{text-align:center;color:var(--mute);font-size:14px}.info b{color:var(--ink)}
 /* Išėjimo mygtukas kampe */
 body.ingame{padding-top:58px}
-.back-btn{position:fixed;top:12px;left:12px;z-index:4;font:inherit;font-size:14px;font-weight:700;padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:0 4px 10px #0005}
-/* Iššokančios kortelės (patvirtinimas, žaidėjo meniu) */
-.modal{position:fixed;inset:0;background:#10142099;backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:6;animation:fade .15s}
-.modal .pop{background:var(--paper);color:var(--text);border-radius:16px;padding:20px;width:100%;max-width:340px;box-shadow:0 2px 0 #cfc7b6,0 18px 40px #0008;animation:pop .2s cubic-bezier(.2,1.4,.5,1)}
-.modal h3{margin:0 0 6px;font-size:19px}.modal p{margin:0 0 10px;color:#4b5068;font-size:15px}
-.modal .b.g{background:#e8e2d4;color:var(--text)}
-.modal .b.red{background:#d9534f;color:#fff}
-.pts{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0}
-.pts button{font:inherit;font-size:24px;font-weight:800;width:56px;height:56px;border-radius:50%;border:0;background:#e8e2d4;color:var(--text);cursor:pointer}
-.pts .num{font-size:34px;font-weight:800;min-width:50px;text-align:center}
+.back-btn{position:fixed;top:22px;left:12px;z-index:4;font:inherit;font-size:14px;font-weight:800;padding:8px 14px;border-radius:20px;border:1px solid var(--gold2);background:#2a0a0fdd;color:var(--gold);cursor:pointer;box-shadow:0 4px 10px #0006}
+/* Iššokančios kortelės */
+.modal{position:fixed;inset:0;background:#14040799;backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:6}
+.modal.anim{animation:fade .15s}.modal.anim .pop{animation:pop .2s cubic-bezier(.2,1.4,.5,1)}
+.modal .pop{background:var(--paper);color:var(--text);border-radius:16px;padding:20px;width:100%;max-width:340px;box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 7px #e7c98a,0 18px 40px #000a;text-align:center}
+.modal h3{margin:4px 0 8px;font-size:20px}.modal p{margin:0 0 10px;color:#7a5040;font-size:15px}
+.modal .b.g{background:#efe2c4;color:var(--text);box-shadow:0 3px 0 #cdb88c}
+.modal .b.red{background:linear-gradient(180deg,#d63a40,#a11a24);color:#fff;box-shadow:0 3px 0 #5e0c12}
+.pts{display:flex;align-items:center;justify-content:center;gap:18px;margin:12px 0}
+.pts button{font:inherit;font-size:26px;font-weight:800;width:56px;height:56px;border-radius:50%;border:0;background:#efe2c4;color:var(--text);cursor:pointer;box-shadow:0 3px 0 #cdb88c}
+.pts .num{font-size:38px;font-weight:900;min-width:50px;text-align:center}
 @keyframes fade{from{opacity:0}}
 @keyframes pop{from{transform:scale(.7);opacity:0}}
-.dots{font:inherit;font-size:20px;font-weight:800;line-height:1;background:none;border:0;color:var(--mute);cursor:pointer;padding:2px 10px;margin-left:4px;border-radius:8px}
-.dots:hover{background:var(--panel);color:var(--ink)}
+.dots{font:inherit;font-size:20px;font-weight:800;line-height:1;background:none;border:0;color:var(--gold2);cursor:pointer;padding:2px 10px;margin-left:4px;border-radius:8px}
+.dots:hover{background:#ffffff14;color:var(--gold)}
 .off{opacity:.45}.offtag{font-size:11px;color:var(--mute);margin-left:6px}
 </style>
 </head>
 <body>
-<h1>Juokingos antraštės</h1>
+<h1>Prajuokink mane</h1>
 <div id="app"></div>
 <script>
 const app = document.getElementById('app');
@@ -163,11 +180,11 @@ function render() {
 function homeView() {
   return `<div class="cardbox"><input id="name" placeholder="Tavo vardas" maxlength="20" value="${esc(home.name)}">
   <button class="b" onclick="enter('create')">Sukurti naują žaidimą</button>
-  <details><summary class="mute">Naudoti savo korteles šiam žaidimui (nebūtina)</summary>
-  <textarea id="cards" placeholder="Įklijuok korteles čia, po vieną eilutėje. Jei paliksi tuščią, bus naudojama standartinė kaladė."></textarea></details></div>
+  <details><summary class="mute">Savo kortelės (nebūtina)</summary>
+  <textarea id="cards" placeholder="Po vieną eilutėje"></textarea></details></div>
   <div class="cardbox"><input id="room" placeholder="Kambario kodas" maxlength="4" style="text-transform:uppercase" value="${esc(home.room)}">
   <button class="b g" onclick="enter('join')">Prisijungti prie žaidimo</button>
-  <div class="mute">Jei išėjai netyčia, prisijunk tuo pačiu vardu ir atgausi savo taškus bei kortas.</div></div>
+  <div class="mute" style="text-align:center">Išėjai netyčia? Prisijunk tuo pačiu vardu.</div></div>
   <div class="err">${esc(msg)}</div>`;
 }
 function board() {
@@ -177,23 +194,27 @@ function board() {
     `<span><b>${p.score}</b>${host ? `<button class="dots" title="Valdyti žaidėją" onclick="modal={type:'player',id:'${p.id}',confirm:false};render()">⋮</button>` : ''}</span></div>`
   ).join('');
 }
+let lastModal = '';
 function modalView() {
+  const key = modal ? modal.type + (modal.id || '') + (modal.confirm ? 'c' : '') : '';
+  const anim = key !== lastModal ? ' anim' : '';
+  lastModal = key;
   if (!modal) return '';
   const close = `onclick="if(event.target===this){modal=null;render()}"`;
   if (modal.type === 'leave') {
-    return `<div class="modal" ${close}><div class="pop"><h3>Išeiti iš kambario?</h3><p>Ar tikrai nori išeiti? Tavo taškai ir kortos dings.</p>
+    return `<div class="modal${anim}" ${close}><div class="pop"><h3>Tikrai išeiti?</h3><p>Taškai ir kortos dings.</p>
       <button class="b red" onclick="leave()">Taip, išeiti</button><button class="b g" onclick="modal=null;render()">Likti žaidime</button></div></div>`;
   }
   const p = S.players.find(x => x.id === modal.id);
   if (!p) return '';
   if (modal.confirm) {
-    return `<div class="modal" ${close}><div class="pop"><h3>Išmesti ${esc(p.name)}?</h3><p>Žaidėjas bus pašalintas iš kambario, o jo kortos grąžintos į kaladę. Jis galės vėl prisijungti su kambario kodu.</p>
+    return `<div class="modal${anim}" ${close}><div class="pop"><h3>Išmesti ${esc(p.name)}?</h3><p>Galės vėl prisijungti su kodu.</p>
       <button class="b red" onclick="act({action:'kick',target:'${p.id}'});modal=null;render()">Taip, išmesti</button><button class="b g" onclick="modal.confirm=false;render()">Atšaukti</button></div></div>`;
   }
-  return `<div class="modal" ${close}><div class="pop"><h3>${esc(p.name)}</h3><p>${p.online ? 'Prisijungęs' : 'Neprisijungęs'}</p>
+  return `<div class="modal${anim}" ${close}><div class="pop"><h3>${esc(p.name)}</h3><p>${p.online ? 'Prisijungęs' : 'Neprisijungęs'}</p>
     <div class="pts"><button onclick="act({action:'score',target:'${p.id}',delta:-1})" ${p.score <= 0 ? 'disabled style="opacity:.4"' : ''}>−</button><span class="num">${p.score}</span><button onclick="act({action:'score',target:'${p.id}',delta:1})">+</button></div>
-    <div class="mute" style="text-align:center;color:#6a6f85">${taskai(p.score)}</div>
-    ${p.id !== S.myId ? `<button class="b red" onclick="modal.confirm=true;render()">Išmesti iš kambario</button>` : ''}
+    <div style="color:#8a5a40;font-size:14px">${taskai(p.score)}</div>
+    ${p.id !== S.myId ? `<button class="b red" onclick="modal.confirm=true;render()">Išmesti</button>` : ''}
     <button class="b g" onclick="modal=null;render()">Uždaryti</button></div></div>`;
 }
 function sec(t, hint) { return `<div class="sec"><h2>${t}</h2><span>${hint || ''}</span></div>`; }
@@ -202,54 +223,51 @@ function game() {
   const jn = (S.players.find(p => p.id === S.judgeId) || {}).name;
   let h = `<button class="back-btn" onclick="modal={type:'leave'};render()">← Išeiti</button>`;
   if (S.phase === 'lobby') {
-    h += `<div class="mute" style="text-align:center">Kambario kodas</div><div class="code">${S.code}</div><div class="cardbox">${board()}</div>`;
-    h += host ? `<button class="b" onclick="act({action:'start'})" ${S.players.length < 3 ? 'disabled' : ''}>Pradėti žaidimą (${S.players.length} ${zaid(S.players.length)})</button><div class="mute">Reikia bent 3 žaidėjų.</div>`
-              : '<div class="mute">Laukiama, kol kūrėjas pradės žaidimą…</div>';
+    h += `<div class="info">Kambario kodas</div><div class="code">${S.code}</div><div class="cardbox">${board()}</div>`;
+    h += host ? `<button class="b" onclick="act({action:'start'})" ${S.players.length < 3 ? 'disabled' : ''}>Pradėti (${S.players.length} ${zaid(S.players.length)})</button>${S.players.length < 3 ? '<div class="info">Reikia bent 3 žaidėjų</div>' : ''}`
+              : '<div class="info">Laukiama pradžios…</div>';
     return h + `<div class="err">${esc(msg)}</div>`;
   }
-  h += `<div class="mute">Kambarys ${S.code} · ${S.round} raundas · Teisėjas: ${esc(jn)}${judge ? ' (tu)' : ''}</div>`;
+  h += `<div class="info">Kambarys <b>${S.code}</b> · <b>${S.round}</b> raundas · Teisėjas: <b>${esc(jn)}</b>${judge ? ' (tu)' : ''}</div>`;
   // Kaladės
   const canDraw = S.hand.length < max && (S.deckCount > 0 || S.discardCount > 0);
   h += `<div class="piles">
-    <div class="pile"><div class="stack deck"><button class="k back" ${canDraw ? '' : 'disabled style="opacity:.5;cursor:default"'} onclick="act({action:'draw'})"><span class="bigno">${S.deckCount}</span></button></div><div class="lab">Traukimo kaladė</div><div class="cnt">${S.hand.length >= max ? 'ranka pilna' : 'spausk, kad ištrauktum'}</div></div>
-    <div class="pile"><div class="stack disc"><button class="k face" onclick="showDiscard=true;render()"><span class="bigno">${S.discardCount}</span></button></div><div class="lab">Išmestos kortos</div><div class="cnt">spausk, kad peržiūrėtum</div></div></div>`;
+    <div class="pile"><div class="stack deck"><button class="k back" ${canDraw ? '' : 'disabled style="opacity:.5;cursor:default"'} onclick="act({action:'draw'})"><span class="bigno">${S.deckCount}</span></button></div><div class="lab">Traukimo kaladė</div></div>
+    <div class="pile"><div class="stack disc"><button class="k face" onclick="showDiscard=true;render()"><span class="bigno">${S.discardCount}</span></button></div><div class="lab">Panaudotos kortos</div></div></div>`;
   // Pateiktos kortos
   if (S.phase === 'play') {
     const canReveal = judge && S.allIn && S.faceDown > 0;
-    const count = `${S.subCount} iš ${S.need} pateikė`;
-    const hint = !S.allIn ? count + (judge ? ' · atversti galėsi, kai pateiks visi' : '')
-      : judge ? (S.faceDown ? 'Spausk kortą, kad ją atverstum' : 'Išrink mėgstamiausią') : (S.faceDown ? 'Teisėjas atverčia kortas' : 'Teisėjas renkasi');
+    const hint = `${S.subCount}/${S.need}`;
     h += sec('Pateiktos kortos', hint) + '<div class="grid">';
     S.answers.forEach((a, i) => h += `<button class="k face${lng(a)} ${pickSel === i ? 'sel' : ''}" ${judge ? `onclick="pickSel=${i};render()"` : 'style="cursor:default"'}>${esc(a)}</button>`);
     for (let i = 0; i < S.faceDown; i++) h += `<button class="k back ${canReveal ? 'tap' : ''}" ${canReveal ? "onclick=\"act({action:'reveal'})\"" : 'style="cursor:default"'}></button>`;
     h += '</div>';
-    if (!S.subCount) h += '<div class="mute">Dar nėra pateiktų kortų.</div>';
+    if (!S.subCount) h += '<div class="info">Dar nėra pateiktų kortų.</div>';
     if (judge) {
-      if (!S.allIn) h += '<div class="mute">Paleisk vaizdo įrašą visiems ir palauk, kol visi žaidėjai pateiks kortas.</div>';
-      else h += `<button class="b" ${(pickSel === null || S.faceDown > 0) ? 'disabled' : ''} onclick="act({action:'pick',index:pickSel});pickSel=null">Išrinkti šią kortą</button>` + (S.faceDown > 0 ? '<div class="mute">Pirmiausia atverk visas kortas.</div>' : '');
+      if (S.allIn) h += `<button class="b" ${(pickSel === null || S.faceDown > 0) ? 'disabled' : ''} onclick="act({action:'pick',index:pickSel});pickSel=null">Išrinkti šią kortą</button>`;
     }
   } else if (S.phase === 'result') {
     const r = S.result;
     h += sec('Raundo rezultatas', 'Laimi ' + esc(r.winner)) + '<div class="grid">';
-    r.all.forEach(a => h += `<div class="k face${lng(a.text)} ${a.win ? 'win' : ''}" style="cursor:default"><span>${esc(a.text)}</span><span class="by">${esc(a.name)}</span>${a.win ? '<span class="tagw">NUGALĖTOJAS</span>' : ''}</div>`);
+    r.all.forEach(a => h += `<div class="k face${lng(a.text)} ${a.win ? 'win' : ''}" style="cursor:default"><span>${esc(a.text)}</span><span class="by">${esc(a.name)}</span>${a.win ? '<span class="tagw">LAIMĖJO</span>' : ''}</div>`);
     h += '</div>';
-    h += (judge || host) ? `<button class="b" onclick="act({action:'next'})">Kitas raundas →</button>` : '<div class="mute">Kortos perkeltos į išmestų kortų krūvą. Laukiama kito raundo…</div>';
+    h += (judge || host) ? `<button class="b" onclick="act({action:'next'})">Kitas raundas →</button>` : '<div class="info">Laukiama kito raundo…</div>';
   }
   // Ranka
   const canPlay = S.phase === 'play' && !judge && S.mySub === null;
-  h += sec('Tavo ranka', `${S.hand.length} iš ${max} · matai tik tu`);
-  if (S.phase === 'play' && judge) h += '<div class="mute" style="margin-top:10px">Šį raundą esi teisėjas, todėl kortos nežaidi.</div>';
-  if (S.phase === 'play' && !judge && S.mySub !== null) h += '<div class="mute" style="margin-top:10px">Kortą pateikei. Laukiama kitų…</div>';
+  h += sec('Tavo ranka', `${S.hand.length} iš ${max}`);
+  if (S.phase === 'play' && judge) h += '<div class="info" style="margin-top:10px">Šį raundą tu teisėjas</div>';
+  if (S.phase === 'play' && !judge && S.mySub !== null) h += '<div class="info" style="margin-top:10px">Pateikta. Laukiam kitų…</div>';
   h += '<div class="grid">';
   h += `<button class="k blank ${sel === 'blank' ? 'sel' : ''}" ${canPlay ? `onclick="sel='blank';render()"` : 'style="cursor:default;opacity:.6"'}>Parašyk savo</button>`;
   S.hand.forEach((c, i) => h += `<button class="k face${lng(c)} ${sel === i ? 'sel' : ''}" ${canPlay ? `onclick="sel=${i};render()"` : 'style="cursor:default"'}>${esc(c)}</button>`);
   h += '</div>';
   if (canPlay && sel === 'blank') h += `<textarea id="own" maxlength="200" placeholder="Parašyk savo antraštę ant kortos…"></textarea><button class="b" onclick="sendOwn()">Žaisti šią kortą</button>`;
   else if (canPlay && typeof sel === 'number' && S.hand[sel] !== undefined) h += `<button class="b" onclick="act({action:'submit',card:sel});sel=null">Žaisti šią kortą</button>`;
-  h += sec('Taškai', host ? 'Spausk ⋮, kad valdytum žaidėją' : '') + board();
+  h += sec('Taškai') + board();
   if (showDiscard) {
-    h += `<div class="ov"><div class="in"><button class="b g" onclick="showDiscard=false;render()">Uždaryti</button>${sec('Išmestos kortos', S.discardCount + ' ' + kortos(S.discardCount))}<div class="grid">` +
-      (S.discard.length ? S.discard.map(c => `<div class="k face${lng(c.text)} ${c.win ? 'win' : ''}" style="cursor:default"><span>${esc(c.text)}</span><span class="by">${esc(c.by)}${c.free ? ' · savo' : ''}</span>${c.win ? '<span class="tagw">LAIMĖJO</span>' : ''}</div>`).join('') : '<div class="mute">Čia dar nieko nėra.</div>') + '</div></div></div>';
+    h += `<div class="ov"><div class="in"><button class="b g" onclick="showDiscard=false;render()">Uždaryti</button>${sec('Panaudotos kortos', S.discardCount)}<div class="grid">` +
+      (S.discard.length ? S.discard.map(c => `<div class="k face${lng(c.text)} ${c.win ? 'win' : ''}" style="cursor:default"><span>${esc(c.text)}</span><span class="by">${esc(c.by)}${c.free ? ' · savo' : ''}</span>${c.win ? '<span class="tagw">LAIMĖJO</span>' : ''}</div>`).join('') : '<div class="info">Kol kas tuščia</div>') + '</div></div></div>';
   }
   return h + `<div class="err">${esc(msg)}</div>`;
 }
